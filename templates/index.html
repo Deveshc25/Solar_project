@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Solar Power Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* animated background */
+
+body::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background: radial-gradient(circle,#ffd70033,transparent);
+top:-200px;
+left:-200px;
+animation: rotateGlow 12s linear infinite;
+}
+
+@keyframes rotateGlow{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+/* card */
+
+.container{
+width:520px;
+padding:40px;
+border-radius:20px;
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+}
+
+/* form elements */
+
+label{
+font-size:14px;
+display:block;
+margin-top:15px;
+}
+
+.range-text{
+font-size:12px;
+color:#ccc;
+margin-bottom:5px;
+}
+
+.slider{
+width:100%;
+}
+
+.value{
+font-size:14px;
+color:#ffd700;
+margin-bottom:10px;
+}
+
+/* dropdown */
+
+select{
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+margin-top:5px;
+margin-bottom:15px;
+}
+
+/* button */
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+margin-top:20px;
+background:linear-gradient(90deg,#f7971e,#ffd200);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* prediction */
+
+.result{
+margin-top:25px;
+text-align:center;
+font-size:22px;
+color:#00ffcc;
+animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px #00ffcc}
+to{text-shadow:0 0 20px #00ffcc}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>☀ Solar Power Predictor</h1>
+
+<form action="/predict" method="post">
+
+<!-- SEASON -->
+
+<label>Season</label>
+
+<select name="season" required>
+
+<option value="">Select Season</option>
+<option value="Summer">Summer</option>
+<option value="Monsoon">Monsoon</option>
+<option value="Winter">Winter</option>
+
+</select>
+
+
+<!-- TEMPERATURE -->
+
+<label>Temperature (°C)</label>
+<div class="range-text">Range: 15 – 45</div>
+
+<input type="range"
+min="15"
+max="45"
+value="25"
+name="temperature"
+class="slider"
+oninput="tempValue.innerText=this.value">
+
+<div class="value">Value: <span id="tempValue">25</span></div>
+
+
+<!-- HUMIDITY -->
+
+<label>Humidity (%)</label>
+<div class="range-text">Range: 20 – 95</div>
+
+<input type="range"
+min="20"
+max="95"
+value="50"
+name="humidity"
+class="slider"
+oninput="humValue.innerText=this.value">
+
+<div class="value">Value: <span id="humValue">50</span></div>
+
+
+<!-- SUNLIGHT -->
+
+<label>Sunlight Hours</label>
+<div class="range-text">Range: 2 – 12</div>
+
+<input type="range"
+min="2"
+max="12"
+value="6"
+name="sunlight"
+class="slider"
+oninput="sunValue.innerText=this.value">
+
+<div class="value">Value: <span id="sunValue">6</span></div>
+
+
+<!-- CLOUD -->
+
+<label>Cloud Coverage (%)</label>
+<div class="range-text">Range: 0 – 100</div>
+
+<input type="range"
+min="0"
+max="100"
+value="30"
+name="cloud"
+class="slider"
+oninput="cloudValue.innerText=this.value">
+
+<div class="value">Value: <span id="cloudValue">30</span></div>
+
+
+<button type="submit">Predict Solar Power</button>
+
+</form>
+
+
+{% if prediction %}
+
+<div class="result">
+
+⚡ Predicted Power: {{prediction}} kW
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
